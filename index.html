@@ -1,0 +1,331 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Trillion</title>
+<meta name="description" content="Draft 5 legends from random companies, run 10 years, and see if you hit $1 trillion. New daily game every day.">
+<meta property="og:title" content="Trillion: can you build a trillion-dollar company?">
+<meta property="og:description" content="Draft 5 legends from random companies, run 10 years, and see if you hit $1 trillion. New daily game every day.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ebeirne.github.io/trillion/">
+<meta property="og:image" content="https://ebeirne.github.io/trillion/card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Trillion: can you build a trillion-dollar company?">
+<meta name="twitter:description" content="Draft 5 legends from random companies, run 10 years, and see if you hit $1 trillion. New daily game every day.">
+<meta name="twitter:image" content="https://ebeirne.github.io/trillion/card.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&display=swap">
+<style>
+:root{--bg:#ffffff;--fg:#000000;--dim:#5e5e5e;--faint:#e9e9e9;--inv-bg:#000000;--inv-fg:#ffffff}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#000000;--fg:#ffffff;--dim:#a6a6a6;--faint:#1c1c1c;--inv-bg:#ffffff;--inv-fg:#000000;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#000000;--fg:#ffffff;--dim:#a6a6a6;--faint:#1c1c1c;--inv-bg:#ffffff;--inv-fg:#000000;color-scheme:dark}
+*{box-sizing:border-box}
+html{background:var(--bg);-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--fg);font:400 clamp(18px,1.5vw,21px)/1.42 "Inter Tight","Helvetica Neue",Helvetica,Arial,sans-serif;letter-spacing:-.011em;margin:0;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));-webkit-font-smoothing:antialiased}
+::selection{background:var(--fg);color:var(--bg)}
+.wrap{max-width:1280px;margin:0 auto}
+a{color:inherit;text-underline-offset:.18em;text-decoration-thickness:1px}
+h1,h2,h3,h4{font-weight:600;margin:0;text-wrap:balance}
+h1{font-size:clamp(54px,12.5vw,188px);line-height:.86;letter-spacing:-.058em}
+h2{font-size:clamp(40px,7.4vw,112px);line-height:.9;letter-spacing:-.05em}
+h3{font-size:clamp(28px,3.8vw,52px);line-height:.98;letter-spacing:-.035em}
+h4{font-size:clamp(21px,2vw,26px);line-height:1.1;letter-spacing:-.02em}
+p{margin:0;max-width:38ch}
+.lede{font-size:clamp(23px,2.7vw,36px);line-height:1.14;letter-spacing:-.025em;max-width:26ch}
+.dim{color:var(--dim)}
+.small{font-size:15px;line-height:1.4;letter-spacing:0}
+.stack{display:grid;gap:clamp(20px,3vw,36px)}
+.row{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:clamp(28px,5vw,72px)}
+.grid2>*,.stack>*{min-width:0}
+header.top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-block:18px calc(18px + 0px);font-weight:500}
+header.top .name{font-size:19px;letter-spacing:-.02em;text-decoration:none}
+.hero{padding-block:clamp(48px,11vw,170px) clamp(40px,8vw,120px);display:grid;gap:clamp(24px,4vw,48px)}
+section.band{border-top:1px solid var(--fg);padding-block:clamp(56px,10vw,150px);display:grid;gap:clamp(24px,4vw,48px)}
+footer.end{border-top:1px solid var(--fg);padding-block:28px 48px;display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between;font-size:15px}
+hr{border:0;border-top:1px solid var(--fg);margin:0}
+/* reveal */
+[data-reveal]{transition:transform .9s cubic-bezier(.2,.7,.1,1)}
+[data-reveal].armed{transform:translateY(36px)}
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5em;min-height:56px;padding:0 26px;border:1.5px solid var(--fg);background:transparent;color:var(--fg);
+  font-family:inherit;font-weight:500;font-size:clamp(18px,1.6vw,21px);line-height:1;letter-spacing:-.015em;text-decoration:none;cursor:pointer;border-radius:0;transition:background .14s,color .14s}
+.btn:hover,.btn:focus-visible,.btn.solid{background:var(--fg);color:var(--bg)}
+.btn.solid:hover{background:transparent;color:var(--fg)}
+.btn:active{transform:translateY(1px)}
+button{font-family:inherit}
+:focus-visible{outline:2px solid var(--fg);outline-offset:3px}
+/* big choice rows */
+.opts{display:grid;border-top:1px solid var(--fg)}
+.opts>button{all:unset;box-sizing:border-box;cursor:pointer;display:flex;justify-content:space-between;align-items:baseline;gap:16px;border-bottom:1px solid var(--fg);
+  padding:clamp(14px,2vw,22px) 0;font-weight:600;font-size:clamp(26px,3.6vw,48px);line-height:1;letter-spacing:-.035em;transition:background .14s,color .14s,padding .2s}
+.opts>button::after{content:attr(data-k);font-size:15px;font-weight:500;letter-spacing:0;opacity:.55}
+.opts>button:hover,.opts>button:focus-visible{background:var(--fg);color:var(--bg);padding-left:14px;padding-right:14px;outline:none}
+.opts>button[aria-pressed="true"]{background:var(--fg);color:var(--bg);padding-left:14px;padding-right:14px}
+.opts.small>button{font-size:clamp(20px,2.2vw,28px)}
+/* fields */
+.field{display:grid;gap:8px}
+.field>span{font-size:16px;font-weight:500;color:var(--dim)}
+.field input,.field select,.field textarea{width:100%;min-width:0;border:0;border-bottom:2px solid var(--fg);border-radius:0;background:transparent;color:var(--fg);padding:6px 0 10px;
+  font-family:inherit;font-weight:600;font-size:clamp(28px,3.6vw,48px);line-height:1.05;letter-spacing:-.035em;outline:none;-webkit-appearance:none;appearance:none}
+.field textarea{font-size:clamp(22px,2.4vw,30px);line-height:1.2;resize:vertical;min-height:3.6em}
+.field input::placeholder,.field textarea::placeholder{color:var(--dim);opacity:.6}
+.field input:focus,.field select:focus,.field textarea:focus{border-bottom-width:5px;padding-bottom:7px}
+input[type=range]{width:100%;accent-color:var(--fg)}
+input[type=checkbox]{accent-color:var(--fg);width:22px;height:22px}
+/* numbers */
+.num{font-weight:600;font-size:clamp(84px,19vw,280px);line-height:.82;letter-spacing:-.065em;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:clip}
+.num.mid{font-size:clamp(56px,10vw,150px)}
+/* rows that invert */
+ul.rows{list-style:none;margin:0;padding:0;border-top:1px solid var(--fg)}
+ul.rows>li{border-bottom:1px solid var(--fg);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:baseline;padding:18px 0;transition:background .14s,color .14s,padding .2s}
+ul.rows>li:hover{background:var(--fg);color:var(--bg);padding-left:14px;padding-right:14px}
+ul.rows>li:hover .dim{color:inherit;opacity:.7}
+ul.rows>li>a{grid-column:1/-1}
+/* box that inverts */
+.inv{background:var(--fg);color:var(--bg)}
+.inv .dim{color:inherit;opacity:.7}
+.inv .btn{border-color:var(--bg);color:var(--bg)}
+.inv .btn:hover{background:var(--bg);color:var(--fg)}
+.boxed{border:1.5px solid var(--fg);padding:clamp(20px,3vw,36px)}
+/* theme toggle */
+.theme{all:unset;cursor:pointer;font-weight:500;font-size:16px;border-bottom:1px solid currentColor;line-height:1.3}
+@media (prefers-reduced-motion:reduce){[data-reveal],[data-reveal].armed{transform:none;transition:none}}
+@media (max-width:600px){header.top{padding-block:14px}.btn{width:100%}}
+
+
+.hero{padding-block:clamp(28px,5vw,72px) clamp(40px,7vw,100px)}
+.hero h1{font-size:clamp(46px,7vw,112px)}
+.split{align-items:start}
+.stepn{font-weight:500;color:var(--dim)}
+.from{font-weight:600;font-size:clamp(40px,5.4vw,80px);line-height:.95;letter-spacing:-.045em;margin:0}
+.round{display:grid;gap:clamp(12px,1.8vw,20px)}
+.modes{display:flex;flex-wrap:wrap;gap:8px}
+.chip{all:unset;box-sizing:border-box;cursor:pointer;border:1.5px solid var(--fg);padding:8px 14px;font-weight:500;font-size:16px;line-height:1.2}
+.chip.set{background:var(--fg);color:var(--bg)}
+.chip:focus-visible{outline:2px solid var(--fg);outline-offset:2px}
+.opts>button .pr{font-variant-numeric:tabular-nums;font-size:clamp(26px,3.2vw,44px)}
+.opts>button::after{content:none}
+.opts>button[disabled]{opacity:.3;cursor:not-allowed}
+.opts>button .off{font-size:15px;font-weight:500;letter-spacing:0;opacity:.7;margin-left:10px}
+.redraw{all:unset;cursor:pointer;justify-self:start;font-weight:500;border-bottom:1px solid currentColor;line-height:1.3}
+.redraw[disabled]{opacity:.35;cursor:not-allowed}
+.cap{list-style:none;margin:0;padding:0;border-top:2px solid var(--fg)}
+.cap>li{display:grid;grid-template-columns:5.4em minmax(0,1fr) auto;gap:12px;align-items:baseline;border-bottom:1px solid var(--fg);padding:clamp(12px,1.6vw,18px) 0}
+.cap .rl{font-weight:500;color:var(--dim)}
+.cap .rn{font-weight:600;font-size:clamp(22px,2.6vw,36px);letter-spacing:-.03em;line-height:1.05}
+.cap .rr{font-weight:600;font-size:clamp(22px,2.6vw,36px);font-variant-numeric:tabular-nums}
+.cap>li.now{background:var(--fg);color:var(--bg);padding-left:12px;padding-right:12px}
+.cap>li.now .rl,.cap>li.now .dim{color:inherit;opacity:.75}
+.years{list-style:none;margin:0;padding:0;border-top:1px solid var(--fg)}
+.years>li{display:grid;grid-template-columns:5.4em minmax(0,1fr) auto;gap:14px;align-items:baseline;border-bottom:1px solid var(--fg);padding:14px 0;transition:opacity .3s}
+.years>li.wait{opacity:0}
+.years .yv{font-weight:600;font-size:clamp(22px,2.4vw,32px);font-variant-numeric:tabular-nums;white-space:nowrap}
+.years .yt{min-width:0}
+#cardimg{width:100%;max-width:960px;height:auto;display:block;border:1.5px solid var(--fg)}
+@media (prefers-reduced-motion:reduce){.years>li{transition:none}}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+<header class="top"><span class="name">Trillion</span><button class="theme">Dark</button></header>
+<section class="hero">
+  <h1>Can you build a trillion-dollar company?</h1>
+  <div class="grid2 split">
+    <div class="stack" id="draft">
+      <p class="lede">Draft 5 legends from random companies. We run 10 years.<span id="built"></span></p>
+      <div class="modes" role="group" aria-label="Game mode"><button class="chip set" id="m-daily">Daily #1</button><button class="chip" id="m-free">Free play</button></div>
+      <p class="small dim" id="modesay">Everyone gets the same companies and the same luck today. Compare cards.</p>
+      <div class="round" id="round">
+        <p class="stepn" id="rlabel">Round 1 of 5: pick your CEO</p>
+        <p class="from" id="from">Apple</p>
+        <div class="opts" data-pick="person" id="people"></div>
+        <div class="row"><button class="redraw" id="redraw">Draw another company (1 left)</button><button class="redraw" id="skip" hidden>Everyone here is taken. Next company</button></div>
+      </div>
+    </div>
+    <div class="stack">
+      <p class="small dim">Your company</p>
+      <ul class="cap" id="cap"><li id="slot-ceo"><span class="rl">CEO</span><span class="rn dim">Open</span><span class="rr"></span></li><li id="slot-cto"><span class="rl">CTO</span><span class="rn dim">Open</span><span class="rr"></span></li><li id="slot-des"><span class="rl">Design</span><span class="rn dim">Open</span><span class="rr"></span></li><li id="slot-gro"><span class="rl">Growth</span><span class="rn dim">Open</span><span class="rr"></span></li><li id="slot-inv"><span class="rl">Investor</span><span class="rn dim">Open</span><span class="rr"></span></li></ul>
+      <p class="small dim" id="avg">Average rating: none yet</p>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="result" hidden>
+  <h2 id="verdict">Trillion-dollar company.</h2>
+  <ol class="years" id="years"></ol>
+  <div class="num" id="final">$0</div>
+  <p class="lede" id="pct"></p>
+  <img id="cardimg" alt="Your Trillion card" width="1200" height="675">
+  <div class="row"><button class="btn solid" id="copy">Copy post text</button><button class="btn" id="again">Free play</button></div>
+  <p class="small dim" id="copied" hidden>Copied. Save the card image and post it with the text.</p>
+  <p class="small dim">Save the image (long-press on a phone, right-click on a computer).</p>
+</section>
+
+<section class="band" data-reveal>
+  <h2>How it works</h2>
+  <ul class="rows">
+    <li><span>Each round draws a company. Pick one person from it for the open role.</span><span class="dim">5 rounds</span></li>
+    <li><span>Anyone can fill any role, but out of position they play at about two thirds of their best rating.</span><span class="dim">fit matters</span></li>
+    <li><span>One redraw per game when the company is no help.</span><span class="dim">1 redraw</span></li>
+    <li><span>We weight the CEO most, then the CTO, growth, design and the investor, add 10 years of luck, and value the company.</span><span class="dim">10 years</span></li>
+    <li><span>The daily game gives everyone the same companies and the same luck, so only your picks differ. New one at midnight New York time.</span><span class="dim">daily</span></li>
+    <li><span>Fewer than 1 in 50 drafts reach $1 trillion.</span><span class="dim">rare</span></li>
+  </ul>
+</section>
+<footer class="end"><span>Trillion. A game.</span><span>Ratings are opinions. Not affiliated with any company or person named. We count visits and finished games with an anonymous counter; nothing you pick is sent.</span></footer>
+</div>
+
+<script>
+(function(){
+var R=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function $$(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))}
+// reveal on scroll
+// content is readable at rest; only things below the first screen get armed to rise, and counters start from 0 only when seen
+if('IntersectionObserver' in window&&!R){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.toggle('armed',false);
+  if(e.target.matches('[data-count]'))count(e.target);io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px'});
+  $$('[data-reveal]').forEach(function(el){if(el.getBoundingClientRect().top>innerHeight)el.classList.add('armed')});
+  $$('[data-reveal],[data-count]').forEach(function(el){io.observe(el)})}
+function fmt(n,d){return n.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d})}
+function count(el){var to=parseFloat(el.dataset.count)||0,d=+(el.dataset.dec||0),pre=el.dataset.pre||'',suf=el.dataset.suf||'';
+  if(R){el.textContent=pre+fmt(to,d)+suf;return}var t0=performance.now(),dur=1100,from=parseFloat(el.dataset.from||0);
+  (function f(t){var p=Math.min(1,(t-t0)/dur),e=1-Math.pow(1-p,3);el.textContent=pre+fmt(from+(to-from)*e,d)+suf;if(p<1)requestAnimationFrame(f)})(t0)}
+window.house={count:function(el,to){el.dataset.from=(parseFloat((el.textContent||'').replace(/[^0-9.\-]/g,''))||0);el.dataset.count=to;count(el)}};
+// pick rows
+$$('.opts').forEach(function(g){var bs=$$('button',g);bs.forEach(function(b,k){if(!b.dataset.k&&bs.length<10)b.dataset.k=String(k+1);
+  b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')==='true'?'true':'false');
+  b.addEventListener('click',function(){bs.forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});
+    document.dispatchEvent(new CustomEvent('pick',{detail:{name:g.dataset.pick||'',value:b.dataset.v||b.textContent.trim(),el:b}}))})})});
+// number keys pick inside the focused or first visible group
+document.addEventListener('keydown',function(e){if(e.metaKey||e.ctrlKey||e.altKey)return;var t=e.target;if(t&&(t.tagName==='INPUT'||t.tagName==='TEXTAREA'||t.tagName==='SELECT'))return;
+  var n=parseInt(e.key,10);if(!n)return;var g=(t&&t.closest&&t.closest('.opts'))||$$('.opts').filter(function(x){var r=x.getBoundingClientRect();return r.top<innerHeight&&r.bottom>0})[0];
+  if(!g)return;var b=$$('button',g)[n-1];if(b){b.click();b.focus()}});
+// theme toggle
+var root=document.documentElement;function cur(){return root.dataset.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}
+function label(){$$('.theme').forEach(function(b){b.textContent=cur()==='dark'?'Light':'Dark'})}
+try{var sv=localStorage.getItem('house-theme');if(sv)root.dataset.theme=sv}catch(e){}
+label();$$('.theme').forEach(function(b){b.addEventListener('click',function(){root.dataset.theme=cur()==='dark'?'light':'dark';try{localStorage.setItem('house-theme',root.dataset.theme)}catch(e){}label()})});
+})();
+</script>
+<script>
+(function(){
+var DATA=[{"c": "Apple", "p": [{"n": "Steve Jobs", "r": {"ceo": 99, "des": 96, "gro": 92}}, {"n": "Steve Wozniak", "r": {"cto": 97}}, {"n": "Jony Ive", "r": {"des": 98}}, {"n": "Tim Cook", "r": {"ceo": 93, "gro": 85}}, {"n": "Mike Markkula", "r": {"inv": 88, "gro": 80}}]}, {"c": "Microsoft", "p": [{"n": "Bill Gates", "r": {"ceo": 98, "cto": 90}}, {"n": "Paul Allen", "r": {"cto": 90, "inv": 80}}, {"n": "Steve Ballmer", "r": {"gro": 93, "ceo": 82}}, {"n": "Satya Nadella", "r": {"ceo": 97}}]}, {"c": "Google", "p": [{"n": "Larry Page", "r": {"ceo": 92, "cto": 95}}, {"n": "Sergey Brin", "r": {"cto": 95}}, {"n": "Eric Schmidt", "r": {"ceo": 90}}, {"n": "Jeff Dean", "r": {"cto": 98}}, {"n": "Marissa Mayer", "r": {"des": 88}}, {"n": "Sundar Pichai", "r": {"ceo": 88, "des": 84}}, {"n": "Susan Wojcicki", "r": {"gro": 90, "ceo": 85}}]}, {"c": "Amazon", "p": [{"n": "Jeff Bezos", "r": {"ceo": 99, "gro": 92}}, {"n": "Andy Jassy", "r": {"ceo": 88, "gro": 86}}, {"n": "Werner Vogels", "r": {"cto": 93}}]}, {"c": "Facebook", "p": [{"n": "Mark Zuckerberg", "r": {"ceo": 96, "cto": 88}}, {"n": "Sheryl Sandberg", "r": {"gro": 96}}, {"n": "Dustin Moskovitz", "r": {"cto": 85}}, {"n": "Chamath Palihapitiya", "r": {"gro": 90, "inv": 82}}]}, {"c": "PayPal", "p": [{"n": "Peter Thiel", "r": {"ceo": 85, "inv": 97}}, {"n": "Max Levchin", "r": {"cto": 93}}, {"n": "Elon Musk", "r": {"ceo": 95}}, {"n": "Reid Hoffman", "r": {"gro": 88, "inv": 92}}, {"n": "David Sacks", "r": {"des": 82, "gro": 84, "inv": 85}}, {"n": "Keith Rabois", "r": {"gro": 86, "inv": 88}}]}, {"c": "Tesla", "p": [{"n": "Elon Musk", "r": {"ceo": 95, "des": 85}}, {"n": "JB Straubel", "r": {"cto": 92}}, {"n": "Franz von Holzhausen", "r": {"des": 93}}]}, {"c": "SpaceX", "p": [{"n": "Elon Musk", "r": {"ceo": 96}}, {"n": "Gwynne Shotwell", "r": {"ceo": 90, "gro": 92}}, {"n": "Tom Mueller", "r": {"cto": 94}}]}, {"c": "Stripe", "p": [{"n": "Patrick Collison", "r": {"ceo": 95, "cto": 88}}, {"n": "John Collison", "r": {"gro": 90, "ceo": 88}}, {"n": "Claire Hughes Johnson", "r": {"gro": 86}}]}, {"c": "Airbnb", "p": [{"n": "Brian Chesky", "r": {"ceo": 92, "des": 90}}, {"n": "Joe Gebbia", "r": {"des": 92}}, {"n": "Nathan Blecharczyk", "r": {"cto": 88}}]}, {"c": "Netflix", "p": [{"n": "Reed Hastings", "r": {"ceo": 95}}, {"n": "Marc Randolph", "r": {"gro": 86, "ceo": 82}}, {"n": "Ted Sarandos", "r": {"gro": 88, "des": 84}}]}, {"c": "Nvidia", "p": [{"n": "Jensen Huang", "r": {"ceo": 99, "cto": 90}}, {"n": "Chris Malachowsky", "r": {"cto": 88}}, {"n": "Curtis Priem", "r": {"cto": 89}}]}, {"c": "Instagram", "p": [{"n": "Kevin Systrom", "r": {"ceo": 88, "des": 90}}, {"n": "Mike Krieger", "r": {"cto": 89, "des": 85}}]}, {"c": "Intel", "p": [{"n": "Robert Noyce", "r": {"ceo": 92, "cto": 95}}, {"n": "Gordon Moore", "r": {"cto": 96}}, {"n": "Andy Grove", "r": {"ceo": 97}}]}, {"c": "Shopify", "p": [{"n": "Tobi Lütke", "r": {"ceo": 92, "cto": 88}}, {"n": "Harley Finkelstein", "r": {"gro": 88}}]}, {"c": "Figma", "p": [{"n": "Dylan Field", "r": {"ceo": 89, "des": 88}}, {"n": "Evan Wallace", "r": {"cto": 94}}]}, {"c": "WhatsApp", "p": [{"n": "Jan Koum", "r": {"ceo": 86, "des": 82}}, {"n": "Brian Acton", "r": {"cto": 86}}]}, {"c": "YouTube", "p": [{"n": "Chad Hurley", "r": {"ceo": 82, "des": 84}}, {"n": "Steve Chen", "r": {"cto": 86}}, {"n": "Jawed Karim", "r": {"cto": 82}}]}, {"c": "Snap", "p": [{"n": "Evan Spiegel", "r": {"ceo": 86, "des": 92}}, {"n": "Bobby Murphy", "r": {"cto": 86}}]}, {"c": "Netscape", "p": [{"n": "Marc Andreessen", "r": {"cto": 88, "inv": 95}}, {"n": "Jim Clark", "r": {"ceo": 86, "inv": 85}}]}, {"c": "Uber", "p": [{"n": "Travis Kalanick", "r": {"ceo": 86, "gro": 92}}, {"n": "Garrett Camp", "r": {"des": 82, "inv": 80}}]}, {"c": "Coinbase", "p": [{"n": "Brian Armstrong", "r": {"ceo": 86}}, {"n": "Fred Ehrsam", "r": {"gro": 80, "inv": 84}}]}, {"c": "DoorDash", "p": [{"n": "Tony Xu", "r": {"ceo": 90, "gro": 88}}]}, {"c": "Salesforce", "p": [{"n": "Marc Benioff", "r": {"ceo": 92, "gro": 95}}, {"n": "Parker Harris", "r": {"cto": 86}}]}, {"c": "Oracle", "p": [{"n": "Larry Ellison", "r": {"ceo": 92, "gro": 94}}]}, {"c": "Twitter", "p": [{"n": "Jack Dorsey", "r": {"ceo": 82, "des": 86}}, {"n": "Ev Williams", "r": {"ceo": 82}}, {"n": "Biz Stone", "r": {"gro": 80, "des": 82}}]}, {"c": "Canva", "p": [{"n": "Melanie Perkins", "r": {"ceo": 90, "des": 90}}, {"n": "Cameron Adams", "r": {"des": 86}}]}, {"c": "Spotify", "p": [{"n": "Daniel Ek", "r": {"ceo": 91}}, {"n": "Martin Lorentzon", "r": {"gro": 84, "inv": 82}}]}, {"c": "Alibaba", "p": [{"n": "Jack Ma", "r": {"ceo": 92, "gro": 94}}]}, {"c": "TSMC", "p": [{"n": "Morris Chang", "r": {"ceo": 97}}]}, {"c": "Duolingo", "p": [{"n": "Luis von Ahn", "r": {"ceo": 88, "cto": 86}}]}, {"c": "Zoom", "p": [{"n": "Eric Yuan", "r": {"ceo": 88, "cto": 86}}]}, {"c": "Sequoia", "p": [{"n": "Don Valentine", "r": {"inv": 94}}, {"n": "Michael Moritz", "r": {"inv": 93}}, {"n": "Doug Leone", "r": {"inv": 91}}, {"n": "Roelof Botha", "r": {"inv": 89}}]}, {"c": "Y Combinator", "p": [{"n": "Paul Graham", "r": {"inv": 96, "des": 80}}, {"n": "Jessica Livingston", "r": {"inv": 92, "gro": 82}}, {"n": "Garry Tan", "r": {"inv": 88, "des": 86}}]}, {"c": "Andreessen Horowitz", "p": [{"n": "Marc Andreessen", "r": {"inv": 95}}, {"n": "Ben Horowitz", "r": {"inv": 92, "ceo": 84}}]}, {"c": "Benchmark", "p": [{"n": "Bill Gurley", "r": {"inv": 93}}, {"n": "Peter Fenton", "r": {"inv": 88}}]}, {"c": "Kleiner Perkins", "p": [{"n": "John Doerr", "r": {"inv": 95}}]}, {"c": "Founders Fund", "p": [{"n": "Peter Thiel", "r": {"inv": 97}}]}],EPOCH='2026-11-26',COUNTER='https://abacus.jasoncameron.dev',NS='ebeirne-trillion';
+var ROLES=[['ceo','CEO'],['cto','CTO'],['des','Design'],['gro','Growth'],['inv','Investor']];
+var W={ceo:.30,cto:.25,des:.15,gro:.20,inv:.10};
+var PUBLIC=/github\.io/.test(location.host);
+function $(i){return document.getElementById(i)}
+function hit(k){if(!PUBLIC)return;try{fetch(COUNTER+'/hit/'+NS+'/'+k).catch(function(){})}catch(e){}}
+function store(k,v){try{if(v===undefined)return JSON.parse(localStorage.getItem(k)||'null');localStorage.setItem(k,JSON.stringify(v))}catch(e){return null}}
+var DAY=(function(){try{return new Intl.DateTimeFormat('en-CA',{timeZone:'America/New_York'}).format(new Date())}catch(e){return new Date().toISOString().slice(0,10)}})();
+var DAYN=Math.max(1,Math.round((Date.parse(DAY)-Date.parse(EPOCH))/864e5)+1);
+function seedOf(s){var h=2166136261;for(var i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0}
+function mulberry(a){return function(){a|=0;a=a+0x6D2B79F5|0;var t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function gz(r){var u=1-r(),v=r();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v)}
+function best(p){var m=0;for(var k in p.r)m=Math.max(m,p.r[k]);return m}
+function rate(p,role){return p.r[role]||Math.round(best(p)*0.65)}
+function score(team){var s=0;ROLES.forEach(function(r){s+=W[r[0]]*team[r[0]].v});return s}
+function value(s,z){return Math.pow(10,8.9+0.55*(s-90)+0.9*z)}
+function money(v){if(v>=1e12)return '$'+(v/1e12).toFixed(v>=1e13?1:2).replace(/\.?0+$/,'')+'T';if(v>=1e9)return '$'+(v/1e9).toFixed(v>=1e11?0:1).replace(/\.0$/,'')+'B';
+  if(v>=1e6)return '$'+(v/1e6).toFixed(v>=1e8?0:1).replace(/\.0$/,'')+'M';return '$'+Math.round(v/1e3)+'K'}
+// percentile baseline: random drafts where the player takes the best fit from each drawn company
+var BASE=(function(){var r=Math.random,out=[];for(var i=0;i<3000;i++){var used={},t={};ROLES.forEach(function(ro){var pool=DATA.filter(function(c){return !used[c.c]&&c.p.some(function(p){return p.r[ro[0]]})});var c=pool[Math.floor(r()*pool.length)];used[c.c]=1;
+  var b=c.p.reduce(function(a,p){return rate(p,ro[0])>rate(a,ro[0])?p:a});t[ro[0]]={v:rate(b,ro[0])}});out.push(value(score(t),gz(r)))}return out.sort(function(a,b){return a-b})})();
+function pctile(v){var lo=0,hi=BASE.length;while(lo<hi){var m=(lo+hi)>>1;if(BASE[m]<v)lo=m+1;else hi=m}return lo/BASE.length}
+// a plan fixes every draw and all the luck up front; the daily plan is the same for everyone today
+function makePlan(r){var used={},draws=[];ROLES.forEach(function(ro){var two=[];for(var k=0;k<2;k++){var pool=DATA.filter(function(c){return !used[c.c]&&c.p.some(function(p){return p.r[ro[0]]})});
+    var c=pool[Math.floor(r()*pool.length)];used[c.c]=1;two.push(c)}draws.push(two)});
+  var noise=[];for(var i=0;i<10;i++)noise.push(gz(r));return {draws:draws,z:gz(r),noise:noise,deadYear:2+Math.floor(r()*6),used:used}}
+var mode,plan,team,round,picked,redraws,company,alt;
+var done=store('trillion-'+DAY);
+function setMode(m){mode=m;$('m-daily').classList.toggle('set',m==='daily');$('m-free').classList.toggle('set',m==='free');
+  $('m-daily').textContent='Daily #'+DAYN+(done?': done':'');
+  $('modesay').textContent=m==='daily'?'Everyone gets the same companies and the same luck today. Compare cards.':'Random companies and random luck. Play as often as you like.'}
+function start(m){setMode(m);if(m==='daily'&&done){showResult(done);return}
+  plan=makePlan(m==='daily'?mulberry(seedOf('trillion-'+DAY)):Math.random);
+  team={};round=0;picked={};redraws=1;$('result').hidden=true;$('draft').hidden=false;
+  ROLES.forEach(function(r){var li=$('slot-'+r[0]);li.querySelector('.rn').textContent='Open';li.querySelector('.rn').classList.add('dim');li.querySelector('.rr').textContent=''});
+  $('avg').textContent='Average rating: none yet';draw(0)}
+function draw(which){alt=which;company=plan.draws[round][which];
+  if(which===2){var role=ROLES[round][0];company=DATA.filter(function(c){return !plan.used[c.c]&&c.p.some(function(p){return !picked[p.n]&&p.r[role]})})[0]||plan.draws[round][1];plan.used[company.c]=1}
+  showRound()}
+function showRound(){var role=ROLES[round];
+  $('rlabel').textContent='Round '+(round+1)+' of 5: pick your '+({ceo:'CEO',cto:'CTO',des:'design lead',gro:'growth lead',inv:'first investor'})[role[0]];
+  $('from').textContent=company.c;
+  ROLES.forEach(function(r,i){$('slot-'+r[0]).classList.toggle('now',i===round)});
+  var box=$('people');box.innerHTML='';var free=0;
+  company.p.slice().sort(function(a,b){return rate(b,role[0])-rate(a,role[0])}).forEach(function(p,i){var b=document.createElement('button');
+    var nm=document.createElement('span');nm.textContent=p.n;if(!p.r[role[0]]){var o=document.createElement('span');o.className='off';o.textContent='out of position';nm.appendChild(o)}
+    var rt=document.createElement('span');rt.className='pr';rt.textContent=rate(p,role[0]);b.appendChild(nm);b.appendChild(rt);b.dataset.k=String(i+1);
+    if(picked[p.n]){b.disabled=true;rt.textContent='taken'}else free++;
+    b.addEventListener('click',function(){pick(p)});box.appendChild(b)});
+  $('skip').hidden=free>0;
+  $('redraw').disabled=redraws<1||alt>0;$('redraw').textContent='Draw another company ('+redraws+' left)'}
+function pick(p){var role=ROLES[round][0];var v=rate(p,role);team[role]={n:p.n,v:v,c:company.c};picked[p.n]=1;
+  var li=$('slot-'+role);li.querySelector('.rn').textContent=p.n;li.querySelector('.rn').classList.remove('dim');li.querySelector('.rr').textContent=v;
+  var ks=Object.keys(team);$('avg').textContent='Average rating: '+Math.round(ks.reduce(function(a,k){return a+team[k].v},0)/ks.length);
+  round++;if(round<5)draw(0);else finish()}
+$('redraw').addEventListener('click',function(){if(redraws<1||alt>0)return;redraws--;draw(1)});
+$('skip').addEventListener('click',function(){draw(alt===0?1:2)});
+var EV=[
+ function(t){return 'Founded. '+t.ceo.n+' quits their job to run it.'},
+ function(t){return t.inv.n+' writes the first check.'},
+ function(t){return t.cto.n+' ships the first version in a weekend.'},
+ function(t){return t.des.n+' redesigns everything. Users notice.'},
+ function(t){return t.gro.n+' doubles revenue in a year.'},
+ function(t){return 'A rival copies you. '+t.ceo.n+' does not blink.'},
+ function(t){return 'IPO.'},
+ function(t){return t.cto.n+' rebuilds the core so it scales.'},
+ function(t){return t.gro.n+' takes it to 40 countries.'},
+ function(t){return 'The market decides what it is worth.'}];
+function finish(){var s=score(team),V=value(s,plan.z),dead=V<1e7,deadYear=plan.deadYear;
+  var start=6.3,ends=Math.log10(V),path=[];for(var i=0;i<10;i++){var f=i/9;path.push(Math.pow(10,start+(ends-start)*Math.pow(f,1.25)+(i===9?0:0.18*plan.noise[i])))}
+  var res={team:team,V:dead?0:V,dead:dead,deadYear:deadYear,pc:pctile(dead?1:V),path:path,mode:mode,day:DAYN};
+  if(mode==='daily'){store('trillion-'+DAY,res);done=res;hit('daily')}else hit('free');hit('finish');
+  showResult(res)}
+function showResult(res){team=res.team;var L=$('years');L.innerHTML='';
+  for(var i=0;i<10;i++){var y=i+1;if(res.dead&&y>res.deadYear)break;var li=document.createElement('li');li.className='wait';
+    var a=document.createElement('span');a.className='dim';a.textContent='Year '+y;
+    var b=document.createElement('span');b.className='yt';b.textContent=(res.dead&&y===res.deadYear)?'Out of money. Shut down.':(i===6&&res.path[i]<1e9?'Still private. Raises again.':EV[i](res.team));
+    var c=document.createElement('span');c.className='yv';c.textContent=(res.dead&&y===res.deadYear)?'$0':money(res.path[i]);
+    li.appendChild(a);li.appendChild(b);li.appendChild(c);L.appendChild(li)}
+  var V=res.V;
+  $('verdict').textContent=res.dead?'Shut down in year '+res.deadYear+'.':V>=1e12?'Trillion-dollar company.':V>=1e11?'So close. Not a trillion.':V>=1e9?'Unicorn. Not a trillion.':'Acquired. Not a trillion.';
+  $('final').textContent=res.dead?'$0':money(V);
+  $('pct').textContent=(res.mode==='daily'?'Daily #'+res.day+'. ':'')+(res.dead?'Most companies die. Yours did too.':'Worth more than '+Math.round(res.pc*100)+'% of random drafts.');
+  $('draft').hidden=true;$('result').hidden=false;setMode(res.mode);ROLES.forEach(function(r){$('slot-'+r[0]).classList.remove('now');var li=$('slot-'+r[0]);li.querySelector('.rn').textContent=res.team[r[0]].n;li.querySelector('.rn').classList.remove('dim');li.querySelector('.rr').textContent=res.team[r[0]].v});
+  var R=matchMedia('(prefers-reduced-motion: reduce)').matches;var items=L.children;
+  for(var j=0;j<items.length;j++)(function(el,k){setTimeout(function(){el.classList.remove('wait')},R?0:k*260)})(items[j],j);
+  window.__last=res;drawCard();
+  $('result').scrollIntoView({behavior:R?'auto':'smooth',block:'start'})}
+function drawCard(){var L=window.__last,t=L.team,c=document.createElement('canvas');c.width=1200;c.height=675;var x=c.getContext('2d');
+  var F='"Inter Tight","Helvetica Neue",Helvetica,Arial,sans-serif';x.fillStyle='#000';x.fillRect(0,0,1200,675);x.fillStyle='#fff';
+  x.font='500 36px '+F;x.fillText('Can you build a trillion-dollar company?',64,92);
+  if(L.mode==='daily'){x.font='600 36px '+F;x.textAlign='right';x.fillText('Daily #'+L.day,1136,92);x.textAlign='left'}
+  x.font='600 230px '+F;try{x.letterSpacing='-10px'}catch(e){}x.fillText(L.dead?'$0':money(L.V),52,320);try{x.letterSpacing='0px'}catch(e){}
+  x.font='500 32px '+F;x.fillStyle='#a6a6a6';x.fillText(L.dead?('Shut down in year '+L.deadYear):('Worth more than '+Math.round(L.pc*100)+'% of random drafts'),64,380);
+  var y=446;ROLES.forEach(function(r,i){var col=i<3?0:1,row=i<3?i:i-3;var px=64+col*560,py=y+row*52;x.fillStyle='#a6a6a6';x.font='500 28px '+F;x.fillText(r[1],px,py);
+    x.fillStyle='#fff';x.font='600 30px '+F;x.fillText(t[r[0]].n+'  '+t[r[0]].v,px+150,py)});
+  x.font='600 52px '+F;x.textAlign='right';x.fillText('Trillion',1136,612);x.textAlign='left';
+  $('cardimg').src=c.toDataURL('image/png')}
+function post(){var L=window.__last,t=L.team;var link=PUBLIC?location.origin+location.pathname:'[link]';
+  var names=t.ceo.n+' (CEO), '+t.cto.n+' (CTO), '+t.des.n+' (design), '+t.gro.n+' (growth) and '+t.inv.n+' (investor)';
+  var head=L.mode==='daily'?'Trillion Daily #'+L.day+': ':'';
+  return head+(L.dead?'my company with '+names+' shut down in year '+L.deadYear+'.':'I built a '+money(L.V)+' company with '+names+'.')+' Can you beat it? '+link}
+$('copy').addEventListener('click',function(){var t=post();var fin=function(){$('copied').hidden=false};hit('copy');
+  try{navigator.clipboard.writeText(t).then(fin,function(){fb(t);fin()})}catch(e){fb(t);fin()}});
+function fb(t){var a=document.createElement('textarea');a.value=t;a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();try{document.execCommand('copy')}catch(e){}a.remove()}
+$('again').addEventListener('click',function(){$('copied').hidden=true;start('free');window.scrollTo({top:0})});
+$('m-daily').addEventListener('click',function(){start('daily')});
+$('m-free').addEventListener('click',function(){start('free')});
+hit('visit');
+if(PUBLIC){try{fetch(COUNTER+'/get/'+NS+'/finish').then(function(r){return r.json()}).then(function(j){if(j&&j.value>=500)$('built').textContent=' '+j.value.toLocaleString('en-US')+' companies built so far.'}).catch(function(){})}catch(e){}}
+setMode(done?'free':'daily');start(done?'free':'daily');
+if(document.fonts&&document.fonts.load){document.fonts.load('600 100px "Inter Tight"').then(function(){if(window.__last)drawCard()},function(){})}
+})();
+</script>
+</body>
+</html>
